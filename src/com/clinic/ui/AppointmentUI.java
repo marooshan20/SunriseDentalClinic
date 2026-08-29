@@ -48,7 +48,7 @@ public class AppointmentUI extends JFrame {
         setResizable(false);
         setUndecorated(true);
         
-        // Main panel with warm gradient (coral/peach)
+        
         JPanel mainPanel = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
@@ -70,7 +70,7 @@ public class AppointmentUI extends JFrame {
         gbc.insets = new Insets(5, 6, 5, 6);
         gbc.fill = GridBagConstraints.HORIZONTAL;
         
-        // ===== Header =====
+        
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 2;
@@ -89,7 +89,7 @@ public class AppointmentUI extends JFrame {
         subLabel.setForeground(new Color(140, 100, 90));
         mainPanel.add(subLabel, gbc);
         
-        // ===== PATIENT SECTION =====
+        
         gbc.gridy = 2;
         gbc.gridwidth = 2;
         gbc.insets = new Insets(10, 6, 6, 6);
@@ -98,7 +98,7 @@ public class AppointmentUI extends JFrame {
         sectionLabel.setForeground(new Color(160, 60, 50));
         mainPanel.add(sectionLabel, gbc);
         
-        // Name
+       
         gbc.gridy = 3;
         gbc.gridwidth = 1;
         gbc.insets = new Insets(4, 6, 4, 6);
@@ -119,7 +119,7 @@ public class AppointmentUI extends JFrame {
         ));
         mainPanel.add(nameField, gbc);
         
-        // Address
+        
         gbc.gridy = 4;
         gbc.gridx = 0;
         JLabel addressLabel = new JLabel("Address");
@@ -137,7 +137,7 @@ public class AppointmentUI extends JFrame {
         ));
         mainPanel.add(addressField, gbc);
         
-        // Contact
+        
         gbc.gridy = 5;
         gbc.gridx = 0;
         JLabel contactLabel = new JLabel("Contact Number *");
@@ -155,7 +155,7 @@ public class AppointmentUI extends JFrame {
         ));
         mainPanel.add(contactField, gbc);
         
-        // ===== APPOINTMENT SECTION =====
+        
         gbc.gridy = 6;
         gbc.gridwidth = 2;
         gbc.insets = new Insets(15, 6, 6, 6);
@@ -164,7 +164,7 @@ public class AppointmentUI extends JFrame {
         apptSectionLabel.setForeground(new Color(160, 60, 50));
         mainPanel.add(apptSectionLabel, gbc);
         
-        // Dentist
+        
         gbc.gridy = 7;
         gbc.gridwidth = 1;
         gbc.insets = new Insets(4, 6, 4, 6);
@@ -185,7 +185,7 @@ public class AppointmentUI extends JFrame {
         dentistCombo.addActionListener(e -> loadAvailableDates());
         mainPanel.add(dentistCombo, gbc);
         
-        // Treatment
+        
         gbc.gridy = 8;
         gbc.gridx = 0;
         JLabel treatmentLabel = new JLabel("Select Treatment *");
@@ -203,7 +203,7 @@ public class AppointmentUI extends JFrame {
         ));
         mainPanel.add(treatmentCombo, gbc);
         
-        // Available Date
+        
         gbc.gridy = 9;
         gbc.gridx = 0;
         JLabel dateLabel = new JLabel("Available Date *");
@@ -222,7 +222,7 @@ public class AppointmentUI extends JFrame {
         dateCombo.addActionListener(e -> loadAvailableTimes());
         mainPanel.add(dateCombo, gbc);
         
-        // Available Time
+       
         gbc.gridy = 10;
         gbc.gridx = 0;
         JLabel timeLabel = new JLabel("Available Time *");
@@ -240,7 +240,7 @@ public class AppointmentUI extends JFrame {
         ));
         mainPanel.add(timeCombo, gbc);
         
-        // ===== Status =====
+        
         gbc.gridy = 11;
         gbc.gridwidth = 2;
         gbc.insets = new Insets(10, 6, 4, 6);
@@ -250,7 +250,7 @@ public class AppointmentUI extends JFrame {
         statusLabel.setHorizontalAlignment(SwingConstants.CENTER);
         mainPanel.add(statusLabel, gbc);
         
-        // ===== Buttons =====
+        
         gbc.gridy = 12;
         gbc.gridwidth = 2;
         gbc.insets = new Insets(15, 0, 0, 0);
@@ -307,21 +307,21 @@ public class AppointmentUI extends JFrame {
     }
     
     private void loadData() {
-        // Load dentists from database
+        
         dentists = dentistRepository.findAll();
         dentistCombo.removeAllItems();
         for (Dentist d : dentists) {
             dentistCombo.addItem(d.getName() + " (" + d.getSpecialization() + ")");
         }
         
-        // Load treatments from database
+        
         treatments = treatmentRepository.findAll();
         treatmentCombo.removeAllItems();
         for (Treatment t : treatments) {
             treatmentCombo.addItem(t.getTreatmentType() + " - LKR " + t.getTreatmentFee());
         }
         
-        // Load initial available dates
+        
         loadAvailableDates();
     }
     
@@ -331,7 +331,7 @@ public class AppointmentUI extends JFrame {
         
         if (dentistCombo.getSelectedIndex() < 0) return;
         
-        // Generate next 7 days with day names
+        
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd (EEE)");
         for (int i = 0; i < 7; i++) {
             LocalDate date = LocalDate.now().plusDays(i);
@@ -347,7 +347,7 @@ public class AppointmentUI extends JFrame {
         int dentistId = dentists.get(dentistCombo.getSelectedIndex()).getDentistId();
         LocalDate selectedDate = LocalDate.now().plusDays(dateCombo.getSelectedIndex());
         
-        // Available time slots (morning and afternoon)
+        
         String[] timeSlots = {"09:00", "09:30", "10:00", "10:30", "11:00", "11:30", 
                               "14:00", "14:30", "15:00", "15:30", "16:00", "16:30"};
         
@@ -367,7 +367,7 @@ public class AppointmentUI extends JFrame {
     }
     
     private void handleRegister() {
-        // Validation
+        
         if (nameField.getText().trim().isEmpty()) {
             statusLabel.setText("Patient name is required");
             return;
@@ -393,13 +393,13 @@ public class AppointmentUI extends JFrame {
             return;
         }
         
-        // Build Patient
+        
         Patient patient = new Patient();
         patient.setName(nameField.getText().trim());
         patient.setAddress(addressField.getText().trim());
         patient.setContactNumber(contactField.getText().trim());
         
-        // Build Appointment
+        
         Appointment appointment = new Appointment();
         appointment.setDentistId(dentists.get(dentistCombo.getSelectedIndex()).getDentistId());
         appointment.setTreatmentId(treatments.get(treatmentCombo.getSelectedIndex()).getTreatmentId());
@@ -407,13 +407,13 @@ public class AppointmentUI extends JFrame {
         appointment.setAppointmentTime(LocalTime.parse((String) timeCombo.getSelectedItem()));
         appointment.setStatus("scheduled");
         
-        // Register
+       
         boolean success = appointmentController.registerAppointment(appointment, patient);
         if (success) {
             statusLabel.setForeground(new Color(60, 160, 100));
             statusLabel.setText("Appointment registered successfully!");
             
-            // Use SuccessDialog (beautiful popup)
+            
             SuccessDialog dialog = new SuccessDialog(
                 this,
                 "Appointment Confirmed",

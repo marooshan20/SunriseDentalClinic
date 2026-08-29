@@ -43,6 +43,30 @@ public class AppointmentRepository {
         return false;
     }
     
+    public Appointment findByNumber(String appointmentNumber) {
+        String sql = "SELECT * FROM appointments WHERE appointment_number = ?";
+        try {
+            PreparedStatement stmt = connection.prepareStatement(sql);
+            stmt.setString(1, appointmentNumber);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                Appointment appointment = new Appointment();
+                appointment.setAppointmentId(rs.getInt("appointment_id"));
+                appointment.setAppointmentNumber(rs.getString("appointment_number"));
+                appointment.setPatientId(rs.getInt("patient_id"));
+                appointment.setDentistId(rs.getInt("dentist_id"));
+                appointment.setTreatmentId(rs.getInt("treatment_id"));
+                appointment.setAppointmentDate(rs.getDate("appointment_date").toLocalDate());
+                appointment.setAppointmentTime(rs.getTime("appointment_time").toLocalTime());
+                appointment.setStatus(rs.getString("status"));
+                return appointment;
+            }
+        } catch (SQLException e) {
+            System.err.println("Error finding appointment: " + e.getMessage());
+        }
+        return null;
+    }
+    
     public boolean existsConflict(int dentistId, LocalDate date, LocalTime time) {
         String sql = "SELECT COUNT(*) FROM appointments WHERE dentist_id = ? AND appointment_date = ? AND appointment_time = ? AND status != 'cancelled'";
         try {
@@ -67,35 +91,11 @@ public class AppointmentRepository {
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
                 int count = rs.getInt(1) + 1;
-                return "APT-" + LocalDate.now().getYear() + "-" + String.format("%04d", count);
+                return "APT-" + String.format("%04d", count);
             }
         } catch (SQLException e) {
             System.err.println("Error generating number: " + e.getMessage());
         }
-        return "APT-" + LocalDate.now().getYear() + "-0001";
-    }
-    
-    public Appointment findByNumber(String appointmentNumber) {
-        String sql = "SELECT * FROM appointments WHERE appointment_number = ?";
-        try {
-            PreparedStatement stmt = connection.prepareStatement(sql);
-            stmt.setString(1, appointmentNumber);
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                Appointment appointment = new Appointment();
-                appointment.setAppointmentId(rs.getInt("appointment_id"));
-                appointment.setAppointmentNumber(rs.getString("appointment_number"));
-                appointment.setPatientId(rs.getInt("patient_id"));
-                appointment.setDentistId(rs.getInt("dentist_id"));
-                appointment.setTreatmentId(rs.getInt("treatment_id"));
-                appointment.setAppointmentDate(rs.getDate("appointment_date").toLocalDate());
-                appointment.setAppointmentTime(rs.getTime("appointment_time").toLocalTime());
-                appointment.setStatus(rs.getString("status"));
-                return appointment;
-            }
-        } catch (SQLException e) {
-            System.err.println("Error finding appointment: " + e.getMessage());
-        }
-        return null;
+        return "APT-" + String.format("%04d", 1);
     }
 }

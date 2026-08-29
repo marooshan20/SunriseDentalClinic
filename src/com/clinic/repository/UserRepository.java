@@ -87,11 +87,6 @@ public class UserRepository {
         }
     }
     
-    /**
-     * Check if a username already exists
-     * @param username The username to check
-     * @return true if exists, false otherwise
-     */
     public boolean usernameExists(String username) {
         String sql = "SELECT COUNT(*) FROM users WHERE username = ?";
         

@@ -28,7 +28,6 @@ public class LoginUI extends JFrame {
         setResizable(false);
         setUndecorated(true);
         
-        // Main panel
         JPanel mainPanel = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
@@ -50,7 +49,6 @@ public class LoginUI extends JFrame {
         gbc.insets = new Insets(6, 6, 6, 6);
         gbc.fill = GridBagConstraints.HORIZONTAL;
         
-        // ===== Header =====
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 2;
@@ -95,7 +93,6 @@ public class LoginUI extends JFrame {
         
         mainPanel.add(brandPanel, gbc);
         
-        // ===== Username =====
         gbc.gridy = 1;
         gbc.gridwidth = 1;
         gbc.insets = new Insets(15, 6, 4, 6);
@@ -117,7 +114,6 @@ public class LoginUI extends JFrame {
         ));
         mainPanel.add(usernameField, gbc);
         
-        // ===== Password =====
         gbc.gridy = 2;
         gbc.gridx = 0;
         gbc.anchor = GridBagConstraints.WEST;
@@ -138,7 +134,6 @@ public class LoginUI extends JFrame {
         ));
         mainPanel.add(passwordField, gbc);
         
-        // ===== Status =====
         gbc.gridy = 3;
         gbc.gridx = 0;
         gbc.gridwidth = 2;
@@ -149,7 +144,6 @@ public class LoginUI extends JFrame {
         statusLabel.setHorizontalAlignment(SwingConstants.CENTER);
         mainPanel.add(statusLabel, gbc);
         
-        // ===== Buttons =====
         gbc.gridy = 4;
         gbc.gridx = 0;
         gbc.gridwidth = 2;
@@ -200,7 +194,6 @@ public class LoginUI extends JFrame {
         buttonPanel.add(cancelButton);
         mainPanel.add(buttonPanel, gbc);
         
-        // ===== Footer =====
         gbc.gridy = 5;
         gbc.insets = new Insets(20, 0, 0, 0);
         JLabel footerLabel = new JLabel("st20318097_CIS6003_WRIT1");
@@ -255,7 +248,6 @@ public class LoginUI extends JFrame {
                         statusLabel.setForeground(new Color(60, 180, 100));
                         statusLabel.setText("Welcome, " + loggedInUser.getFullName() + "!");
                         
-                        // Use SuccessDialog instead of JOptionPane
                         SuccessDialog dialog = new SuccessDialog(
                             LoginUI.this,
                             "Login Successful",

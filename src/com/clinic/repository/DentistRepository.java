@@ -19,7 +19,7 @@ public class DentistRepository {
     
     public List<Dentist> findAll() {
         List<Dentist> dentists = new ArrayList<>();
-        String sql = "SELECT * FROM dentists";
+        String sql = "SELECT * FROM dentists ORDER BY name";
         try {
             PreparedStatement stmt = connection.prepareStatement(sql);
             ResultSet rs = stmt.executeQuery();
@@ -35,5 +35,26 @@ public class DentistRepository {
             System.err.println("Error fetching dentists: " + e.getMessage());
         }
         return dentists;
+    }
+    
+    // ✅ ADDED THIS MISSING METHOD
+    public Dentist findById(int dentistId) {
+        String sql = "SELECT * FROM dentists WHERE dentist_id = ?";
+        try {
+            PreparedStatement stmt = connection.prepareStatement(sql);
+            stmt.setInt(1, dentistId);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return new Dentist(
+                    rs.getInt("dentist_id"),
+                    rs.getString("name"),
+                    rs.getString("contact_number"),
+                    rs.getString("specialization")
+                );
+            }
+        } catch (SQLException e) {
+            System.err.println("Error finding dentist: " + e.getMessage());
+        }
+        return null;
     }
 }
