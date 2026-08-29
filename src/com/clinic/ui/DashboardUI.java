@@ -21,7 +21,7 @@ public class DashboardUI extends JFrame {
         setResizable(false);
         setUndecorated(true);
         
-        // Main panel
+        // Main panel with gradient background
         JPanel mainPanel = new JPanel(new BorderLayout()) {
             @Override
             protected void paintComponent(Graphics g) {
@@ -146,7 +146,7 @@ public class DashboardUI extends JFrame {
         instructionLabel.setForeground(new Color(160, 175, 200));
         welcomePanel.add(instructionLabel, gbc);
         
-        // ===== BUTTONS =====
+        // ===== FEATURE BUTTONS =====
         gbc.gridy = 3;
         gbc.insets = new Insets(15, 8, 8, 8);
         gbc.gridwidth = 2;
@@ -154,29 +154,76 @@ public class DashboardUI extends JFrame {
         JPanel gridPanel = new JPanel(new GridLayout(2, 3, 25, 20));
         gridPanel.setOpaque(false);
         
-        String[][] features = {
-            {"Register Appointment", "Schedule new appointment", "#3A7BD5"},
-            {"Find Appointment", "Search by appointment number", "#5B9BD5"},
-            {"Calculate Bill", "Generate patient invoice", "#70AD47"},
-            {"View Reports", "Appointment & revenue reports", "#ED7D31"},
-            {"Help", "System instructions", "#4472C4"},
-            {"Exit System", "Close application", "#C00000"}
-        };
+        // Button 1: Register Appointment - NOW WORKING!
+        JButton appointmentBtn = createButton("Register Appointment", "Schedule new appointment", new Color(58, 123, 213));
+        appointmentBtn.addActionListener(e -> {
+            new AppointmentUI().setVisible(true);
+        });
+        gridPanel.add(appointmentBtn);
         
-        for (String[] feature : features) {
-            Color color = Color.decode(feature[2]);
-            JButton btn = createButton(feature[0], feature[1], color);
-            btn.addActionListener(e -> {
-                SuccessDialog dialog = new SuccessDialog(
-                    DashboardUI.this,
-                    "Feature",
-                    feature[0],
-                    "This feature is under development"
-                );
-                dialog.setVisible(true);
-            });
-            gridPanel.add(btn);
-        }
+        // Button 2: Find Appointment
+        JButton findBtn = createButton("Find Appointment", "Search by appointment number", new Color(91, 155, 213));
+        findBtn.addActionListener(e -> {
+            SuccessDialog dialog = new SuccessDialog(
+                DashboardUI.this,
+                "Coming Soon",
+                "Find Appointment",
+                "This feature is under development"
+            );
+            dialog.setVisible(true);
+        });
+        gridPanel.add(findBtn);
+        
+        // Button 3: Calculate Bill
+        JButton billBtn = createButton("Calculate Bill", "Generate patient invoice", new Color(112, 173, 71));
+        billBtn.addActionListener(e -> {
+            SuccessDialog dialog = new SuccessDialog(
+                DashboardUI.this,
+                "Coming Soon",
+                "Calculate Bill",
+                "This feature is under development"
+            );
+            dialog.setVisible(true);
+        });
+        gridPanel.add(billBtn);
+        
+        // Button 4: View Reports
+        JButton reportBtn = createButton("View Reports", "Appointment & revenue reports", new Color(237, 125, 49));
+        reportBtn.addActionListener(e -> {
+            SuccessDialog dialog = new SuccessDialog(
+                DashboardUI.this,
+                "Coming Soon",
+                "View Reports",
+                "This feature is under development"
+            );
+            dialog.setVisible(true);
+        });
+        gridPanel.add(reportBtn);
+        
+        // Button 5: Help
+        JButton helpBtn = createButton("Help", "System instructions", new Color(68, 114, 196));
+        helpBtn.addActionListener(e -> {
+            SuccessDialog dialog = new SuccessDialog(
+                DashboardUI.this,
+                "Help",
+                "System Instructions",
+                "Step-by-step guide coming soon"
+            );
+            dialog.setVisible(true);
+        });
+        gridPanel.add(helpBtn);
+        
+        // Button 6: Exit System
+        JButton exitBtn = createButton("Exit System", "Close application", new Color(192, 0, 0));
+        exitBtn.addActionListener(e -> {
+            int confirm = JOptionPane.showConfirmDialog(DashboardUI.this,
+                "Are you sure you want to exit?", "Exit Confirmation",
+                JOptionPane.YES_NO_OPTION);
+            if (confirm == JOptionPane.YES_OPTION) {
+                System.exit(0);
+            }
+        });
+        gridPanel.add(exitBtn);
         
         welcomePanel.add(gridPanel, gbc);
         mainPanel.add(welcomePanel, BorderLayout.SOUTH);

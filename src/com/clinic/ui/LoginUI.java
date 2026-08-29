@@ -4,7 +4,6 @@ import com.clinic.controller.LoginController;
 import com.clinic.model.User;
 import javax.swing.*;
 import java.awt.*;
-import java.awt.geom.RoundRectangle2D;
 
 public class LoginUI extends JFrame {
     
@@ -29,7 +28,7 @@ public class LoginUI extends JFrame {
         setResizable(false);
         setUndecorated(true);
         
-        // Main panel with soft gradient
+        // Main panel
         JPanel mainPanel = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
@@ -51,7 +50,7 @@ public class LoginUI extends JFrame {
         gbc.insets = new Insets(6, 6, 6, 6);
         gbc.fill = GridBagConstraints.HORIZONTAL;
         
-        // ===== Brand / Logo Area =====
+        // ===== Header =====
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 2;
@@ -61,7 +60,6 @@ public class LoginUI extends JFrame {
         JPanel brandPanel = new JPanel(new GridBagLayout());
         brandPanel.setOpaque(false);
         
-        // Decorative line above title
         JPanel topLine = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
@@ -205,7 +203,7 @@ public class LoginUI extends JFrame {
         // ===== Footer =====
         gbc.gridy = 5;
         gbc.insets = new Insets(20, 0, 0, 0);
-        JLabel footerLabel = new JLabel("CIS6003 Advanced Programming");
+        JLabel footerLabel = new JLabel("st20318097_CIS6003_WRIT1");
         footerLabel.setFont(new Font("Segoe UI", Font.PLAIN, 11));
         footerLabel.setForeground(new Color(160, 175, 200));
         mainPanel.add(footerLabel, gbc);
@@ -256,6 +254,15 @@ public class LoginUI extends JFrame {
                     if (loggedInUser != null) {
                         statusLabel.setForeground(new Color(60, 180, 100));
                         statusLabel.setText("Welcome, " + loggedInUser.getFullName() + "!");
+                        
+                        // Use SuccessDialog instead of JOptionPane
+                        SuccessDialog dialog = new SuccessDialog(
+                            LoginUI.this,
+                            "Login Successful",
+                            "Welcome, " + loggedInUser.getFullName() + "!",
+                            "Role: " + loggedInUser.getRole().toUpperCase()
+                        );
+                        dialog.setVisible(true);
                         
                         LoginUI.this.dispose();
                         new DashboardUI(loggedInUser);
