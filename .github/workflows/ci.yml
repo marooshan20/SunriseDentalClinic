@@ -1,0 +1,70 @@
+name: Sunrise Dental Clinic CI/CD
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-test-package:
+    name: Build, Test and Package
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci_test_password
+          MYSQL_DATABASE: dental_clinic
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci_test_password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Initialize CI test database
+        run: |
+          mysql --protocol=tcp             -h 127.0.0.1             -P 3306             -u root             -pci_test_password             < ci/test-database.sql
+
+      - name: Build and run JUnit tests
+        env:
+          DB_URL: jdbc:mysql://127.0.0.1:3306/dental_clinic
+          DB_USERNAME: root
+          DB_PASSWORD: ci_test_password
+        run: mvn --batch-mode clean verify
+
+      - name: Show packaged application
+        run: ls -lh target/SunriseDentalClinic-1.0.0.jar
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SunriseDentalClinic-${{ github.run_number }}
+          path: target/SunriseDentalClinic-1.0.0.jar
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0.${{ github.run_number }}"
+          gh release create "$TAG"             target/SunriseDentalClinic-1.0.0.jar             --repo "${{ github.repository }}"             --title "Sunrise Dental Clinic $TAG"             --generate-notes             --latest
